@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MagicNotes AI</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto+Slab:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/x-icon" href="https://cdn-icons-png.flaticon.com/512/2231/2231696.png">
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                    </div>
+                    <h2>Class Note AI</h2>
+                </div>
+                <button class="new-chat-btn" id="newChatButton">
+                    <i class="fas fa-plus"></i>
+                    Create New Notes
+                </button>
+            </div>
+            
+            <div class="chat-history">
+                <h3>Quick Templates</h3>
+                <div class="template-item" data-template="lesson-plan">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span>Lesson Plan</span>
+                </div>
+                <div class="template-item" data-template="worksheet">
+                    <i class="fas fa-file-alt"></i>
+                    <span>Worksheet</span>
+                </div>
+                <div class="template-item" data-template="quiz">
+                    <i class="fas fa-question-circle"></i>
+                    <span>Quiz Questions</span>
+                </div>
+                <div class="template-item" data-template="summary">
+                    <i class="fas fa-book"></i>
+                    <span>Chapter Summary</span>
+                </div>
+                <div class="template-item" data-template="activity">
+                    <i class="fas fa-gamepad"></i>
+                    <span>Class Activity</span>
+                </div>
+                
+                <h3>Recent Notes</h3>
+                <div class="history-item active">
+                    <i class="fas fa-message"></i>
+                    <span>Current Session</span>
+                </div>
+            </div>
+            
+            <div class="sidebar-footer">
+                <div class="subject-selector">
+                    <h4><i class="fas fa-book-open"></i> Subject</h4>
+                    <select id="subjectSelect">
+                        <option value="general">General</option>
+                        <option value="math">Mathematics</option>
+                        <option value="science">Science</option>
+                        <option value="english">English</option>
+                        <option value="history">History</option>
+                        <option value="geography">Geography</option>
+                        <option value="physics">Physics</option>
+                        <option value="chemistry">Chemistry</option>
+                        <option value="biology">Biology</option>
+                        <option value="computer">Computer Science</option>
+                    </select>
+                </div>
+                
+                <div class="grade-selector">
+                    <h4><i class="fas fa-graduation-cap"></i> Grade Level</h4>
+                    <div class="grade-buttons">
+                        <button class="grade-btn" data-grade="primary">Primary</button>
+                        <button class="grade-btn" data-grade="middle">Middle</button>
+                        <button class="grade-btn" data-grade="high">High School</button>
+                    </div>
+                </div>
+            </div>
+        </aside>
+        
+        <!-- Main Chat Area -->
+        <main class="chat-area">
+            <header class="chat-header">
+                <div class="header-content">
+                    <div class="mobile-new-chat-btn" id="mobileNewChatBtn">
+                        <i class="fas fa-plus"></i>
+                        <span>New Notes</span>
+                    </div>
+                    <div class="header-text">
+                        <h1>MagicNote Assistant</h1>
+                        <p>AI-powered teaching assistant for educators</p>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <button class="icon-btn" id="themeToggle">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <button class="icon-btn" id="settingsButton">
+                        <i class="fas fa-cog"></i>
+                    </button>
+                </div>
+            </header>
+            
+            <div class="chat-messages" id="chatMessages">
+                <div class="message bot-message welcome-message">
+                    <div class="avatar">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                    </div>
+                    <div class="message-content">
+                        <h3>Welcome to MagicNote AI! 👩‍🏫</h3>
+                        <p>I'm your AI teaching assistant. I can help you create:</p>
+                        <ul>
+                            <li><strong>Lesson Plans</strong> - Structured teaching outlines</li>
+                            <li><strong>Study Notes</strong> - Concise chapter summaries</li>
+                            <li><strong>Worksheets</strong> - Printable exercises for students</li>
+                            <li><strong>Quiz Questions</strong> - Assessment materials</li>
+                            <li><strong>Activities</strong> - Engaging classroom exercises</li>
+                        </ul>
+                        <p>Select a subject and grade level, then tell me what you need!</p>
+                        <div class="quick-prompts">
+                            <button class="quick-prompt-btn" data-prompt="Create a lesson plan about photosynthesis for 8th grade">Photosynthesis Lesson Plan</button>
+                            <button class="quick-prompt-btn" data-prompt="Generate math worksheet on fractions for 5th grade">Fractions Worksheet</button>
+                            <button class="quick-prompt-btn" data-prompt="Create 10 quiz questions on World War II for high school">WWII Quiz</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="input-area">
+                <div class="input-container">
+                    <!--<div class="input-actions">
+                        <button class="action-btn format-btn" data-format="bullet" title="Bullet Points">
+                            <i class="fas fa-list-ul"></i>
+                        </button>
+                        <button class="action-btn format-btn" data-format="numbered" title="Numbered List">
+                            <i class="fas fa-list-ol"></i>
+                        </button>
+                        <button class="action-btn format-btn" data-format="table" title="Table Format">
+                            <i class="fas fa-table"></i>
+                        </button>
+                    </div> -->
+                    <textarea id="userInput" placeholder="Describe what teaching material you need. Example: 'Create a 45-minute lesson plan on quadratic equations for 10th grade...'" rows="1"></textarea>
+                    <button id="sendButton" class="send-btn">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+                <p class="disclaimer">
+                    <i class="fas fa-shield-alt"></i>
+                    AI-generated content should be reviewed before classroom use. Not a substitute for professional judgment.
+                </p>
+            </div>
+        </main>
+    </div>
+
+    <!-- Settings Modal
+    <div class="modal" id="settingsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Settings</h2>
+                <button class="close-btn" id="closeModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="setting-option">
+                    <h3>Current Mode: <span id="currentMode">AI Assistant Mode</span></h3>
+                    <p>Configure API settings for AI responses</p>
+                </div>
+                <div class="api-config">
+                    <h3><i class="fab fa-google"></i> Gemini API Configuration</h3>
+                    <div class="form-group">
+                        <label for="apiKey">API Key (Optional)</label>
+                        <input type="password" id="apiKey" placeholder="Enter Gemini API key for enhanced responses">
+                    </div>
+                    <button class="save-btn" id="saveApiKey">Save API Key</button>
+                    <p class="note">Leave blank to use demo mode. Get API key from <a href="https://aistudio.google.com/" target="_blank">Google AI Studio</a></p>
+                </div>
+            </div>
+        </div>
+    </div> -->
+
+    <script src="script.js"></script>
+</body>
+</html>
